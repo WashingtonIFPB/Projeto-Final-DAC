@@ -1,0 +1,62 @@
+version: "3.8"
+
+services:
+  db:
+    image: dac-db:i1
+    environment:
+      POSTGRES_DB: chargedb
+      POSTGRES_USER: dac
+      POSTGRES_PASSWORD: dac123
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - dac-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dac -d chargedb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  proxy:
+    image: dac-proxy:i1
+    environment:
+      ASAAS_BASE_URL: https://sandbox.asaas.com/api/v3
+    ports:
+      - "8081:8081"
+    networks:
+      - dac-net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+
+  manager:
+    image: dac-manager:i1
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/chargedb
+      DB_USER: dac
+      DB_PASSWORD: dac123
+      PROXY_URL: http://proxy:8081/services/chargeProxy
+    ports:
+      - "8080:8080"
+    networks:
+      - dac-net
+    deploy:
+      replicas: 1
+      # o Swarm ignora depends_on; se o banco ainda não estiver pronto,
+      # o Manager cai e o Swarm o reinicia até o banco responder.
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+
+volumes:
+  pgdata:
+
+networks:
+  dac-net:
+    driver: overlay

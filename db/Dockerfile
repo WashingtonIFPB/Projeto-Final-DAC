@@ -1,0 +1,5 @@
+FROM postgres:15-alpine
+ENV POSTGRES_DB=chargedb \
+    POSTGRES_USER=dac \
+    POSTGRES_PASSWORD=dac123
+EXPOSE 5432
