@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
 public class SoapConfig {
 
     @Bean
-    public Endpoint chargeProxyEndpoint(Bus bus, ChargeProxyEndpoint implementacao) {
+    public Endpoint soapEndpointPublicado(Bus bus, ChargeProxyEndpoint implementacao) {
         EndpointImpl endpoint = new EndpointImpl(bus, implementacao);
         endpoint.publish("/chargeProxy");
         return endpoint;
