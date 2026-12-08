@@ -1,5 +1,7 @@
 # Sistema de Cobranças PIX (ASAAS) — Projeto Final de DAC
 
+Aluno: Washington Ferreira de Melo Júnior
+
 Sistema com dois serviços integrados ao sandbox do ASAAS:
 
 - **Charge Manager** (porta 8080): API REST, regras de negócio e persistência (PostgreSQL via JDBC).
